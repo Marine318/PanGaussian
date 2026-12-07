@@ -64,3 +64,14 @@
 .cloud-help{font-size:.85rem;line-height:1.5;margin-top:13px}
 @media(max-width:900px){.case-picker{grid-template-columns:repeat(3,1fr)}.case-picker img{width:43px}.cloud-grid{grid-template-columns:minmax(0,1.75fr) minmax(196px,.85fr)}}
 @media(max-width:650px){.nav{flex-wrap:wrap;align-content:center;gap:4px;height:auto;min-height:66px;padding-block:8px}.nav nav{flex-wrap:wrap;gap:4px 11px}.case-picker{gap:6px;margin-bottom:10px}.case-picker button{font-size:.78rem;gap:5px}.case-picker img{width:31px;height:30px}.cloud-grid{grid-template-columns:1fr}.cloud-stage{min-height:0;aspect-ratio:1.3}.cloud-panel{border-left:0;border-top:1px solid #465351;padding:12px}.cloud-panel h3{margin-bottom:9px;font-size:.87rem}#cloud-levels{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#cloud-levels button span{font-size:.70rem;padding:4px}#cloud-caption{margin-top:9px}.cloud-toolbar{min-height:52px;padding:7px 10px;gap:5px;flex-wrap:wrap}.cloud-subjects{gap:2px}.cloud-subjects button{padding:7px;font-size:.82rem}#point-count{font-size:.68rem}.cloud-stage-bar{bottom:8px;left:8px;right:8px}.viewer-panel fieldset{min-width:0}.viewer-panel{padding:18px}}
+
+.paper-teaser{min-width:0;overflow:hidden;align-self:center;color:#dfe9e1;background:#141f21;border:1px solid #425552;border-radius:10px}
+.teaser-label,.paper-teaser figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;font:500 .8rem/1.4 var(--mono)}
+.teaser-label{border-bottom:1px solid #354543;color:#bfdfcc}
+.teaser-label span:first-child{color:#f1f4ee;font:600 1.1rem var(--sans)}
+.paper-teaser video{display:block;width:100%;height:auto;aspect-ratio:960/408;background:#141f21}
+.paper-teaser figcaption{border-top:1px solid #354543;color:#acc0b6}
+.paper-teaser figcaption a{font:600 .88rem/1.4 var(--sans);color:#c6eed8}
+.paper-teaser figcaption a:hover,.mark-download:hover{text-decoration:underline}
+@media(min-width:881px){.hero-body{grid-template-columns:1fr 1.12fr;gap:clamp(24px,3.3vw,52px)}}
+@media(max-width:650px){.paper-teaser{margin-top:21px}.teaser-label,.paper-teaser figcaption{padding:9px 12px}footer{flex-wrap:wrap}footer .mark-download{font-size:.8rem}}

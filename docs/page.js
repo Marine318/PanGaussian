@@ -1,5 +1,15 @@
 (() => {
   const get = id => document.getElementById(id);
+  const teaser = get('teaser-video');
+  if (teaser && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const visible = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        visible.disconnect();
+        teaser.play().catch(() => {});
+      }
+    }, {threshold: .35});
+    visible.observe(teaser);
+  }
   const picker = get('case-picker');
   const levels = get('levels');
   const views = get('views');
