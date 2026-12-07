@@ -1,12 +1,49 @@
-# PanGaussian
+<p align="center">
+  <a href="https://marine318.github.io/PanGaussian/"><img src="docs/assets/project-banner.png" width="100%" alt="PanGaussian, AAAI 2027. A typewriter point cloud shown in appearance and fine-part colors."></a>
+</p>
 
-PanGaussian learns a hierarchy of semantic fields on a frozen 3D Gaussian scene. Open a field in the desktop editor to select an object, move it across views, remove it from the rendering, or export a new Gaussian PLY.
+<h1 align="center">Beyond Rendering</h1>
 
-## Install
+<p align="center"><strong>Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</strong><br>
+AAAI 2027 · Original PyTorch implementation</p>
+
+<p align="center">Tao Ma<sup>1,2</sup> · Chaohui Yu<sup>3,4</sup> · Shu-Yu Chen<sup>2</sup> · Fan Wang<sup>3</sup> · Yu-Kun Lai<sup>5</sup> · Lin Gao<sup>1,2</sup></p>
+
+<p align="center">
+  <a href="https://marine318.github.io/PanGaussian/"><strong>Project Page</strong></a> &nbsp;·&nbsp;
+  <a href="https://marine318.github.io/PanGaussian/assets/paper.pdf">Paper PDF</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Marine318/PanGaussian">PyTorch code</a> &nbsp;·&nbsp;
+  <a href="https://github.com/IGLICT/PanGaussian_Jittor">Jittor code</a>
+</p>
+
+<details>
+<summary>Author affiliations</summary>
+
+1. University of Chinese Academy of Sciences
+2. Institute of Computing Technology, Chinese Academy of Sciences
+3. DAMO Academy, Alibaba Group
+4. Hupan Lab
+5. School of Computer Science &amp; Informatics, Cardiff University
+
+</details>
+
+PanGaussian transfers masks from posed images to a frozen Gaussian point cloud. In the desktop editor, a selection follows the same object across cameras. Select a whole object or one of its parts to translate it, remove it, or export it as a PLY.
+
+| Explore the paper | Run the PyTorch implementation |
+| --- | --- |
+| [Compare photographs and predicted masks](https://marine318.github.io/PanGaussian/#explore) | [Install PyTorch and the rasterizer](#install-pytorch-and-the-rasterizer) |
+| [Rotate the hierarchical Gaussian point clouds](https://marine318.github.io/PanGaussian/#point-clouds) | [Train a hierarchy](#train-a-hierarchy) |
+| [Watch the editing demos](https://marine318.github.io/PanGaussian/#demos) | [Open a trained scene in the editor](#open-a-trained-scene) |
+
+The [Jittor implementation](https://github.com/IGLICT/PanGaussian_Jittor) uses the same scene and mask conventions. Access to its GitHub repository is required.
+
+## Install PyTorch and the rasterizer
 
 Use Linux, Python 3.10 or newer and an NVIDIA GPU. The desktop editor also needs an OpenGL-capable X11 display. Install a CUDA-enabled build of PyTorch and a matching CUDA toolkit with `nvcc`. The extension builds against the active Python environment.
 
 ```bash
+git clone https://github.com/Marine318/PanGaussian.git
+cd PanGaussian
 python -m pip install setuptools wheel ninja
 python -m pip install -r requirements.txt
 python -m pip install --no-build-isolation ./submodules/diff-gaussian-rasterization-weight
@@ -17,6 +54,8 @@ python -m pip install --no-build-isolation ./submodules/diff-gaussian-rasterizat
 ```bash
 python semantic_gui.py --scene scenes/my_scene --output runs/my_scene --exports-dir edits
 ```
+
+![PyTorch desktop editor with selection and scene-editing controls](docs/assets/studio-pytorch.webp)
 
 The editor reads `hierarchy_level/level_K/features.npy` with the original Gaussian PLY, or a semantic PLY under `point_cloud/level_K/Final/`. Entity picking and entity colors use `entity_labels.npy` when present. Object-class controls use an optional trained classification head at the corresponding level.
 
@@ -90,6 +129,17 @@ python render_hierarchy.py --scene scenes/my_scene --model runs/my_scene \
 ```
 
 The click arguments are view name, horizontal pixel, vertical pixel and hierarchy level. The preview shows the same selected entity across the requested cameras.
+
+## Citation
+
+```bibtex
+@inproceedings{ma2027pangaussian,
+  title     = {Beyond Rendering: Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing},
+  author    = {Ma, Tao and Yu, Chaohui and Chen, Shu-Yu and Wang, Fan and Lai, Yu-Kun and Gao, Lin},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
 
 ## License
 
