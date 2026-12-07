@@ -103,8 +103,8 @@
 
 .hero-cloud{border-top:1px solid #4c5e59;scroll-margin:10px}
 .hero-cloud .cloud-grid{grid-template-columns:minmax(0,2.35fr) minmax(245px,1fr)}
-.hero-cloud .cloud-stage{aspect-ratio:1.69;background:#141f22}
-.hero-cloud .cloud-panel{padding:clamp(12px,1.5vw,22px)}
+.hero-cloud .cloud-stage{width:100%;min-height:0;align-self:center;aspect-ratio:1.69;background:#141f22}
+.hero-cloud .cloud-panel{min-width:0;padding:clamp(12px,1.5vw,22px)}
 .hero-cloud .cloud-toolbar{min-height:43px;padding:5px 12px}
 .hero-cloud .cloud-panel h3,.inside-title{font:600 .87rem/1.3 var(--sans);color:#e4eee7}
 .inside-title{margin-bottom:7px}
@@ -125,4 +125,8 @@
   .hero-cloud #cloud-levels{grid-template-columns:1fr 1fr}
   .hero-cloud #cloud-levels img{display:none}
   .hero-cloud #cloud-caption{font-size:.78rem;margin-top:2px}
+}
+@media(min-width:761px){
+  .hero-cloud .cloud-panel:has(#inside-cloud:not([hidden])) #cloud-levels button{display:flex;align-items:center;min-height:38px}
+  .hero-cloud .cloud-panel:has(#inside-cloud:not([hidden])) #cloud-levels img{width:39px;height:32px;margin-left:3px;object-fit:contain}
 }
