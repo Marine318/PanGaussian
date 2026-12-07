@@ -1,0 +1,7 @@
+# Third-party notices
+
+- The differentiable rasterizer and the GraphDeco camera helpers include code from Inria and MPII. The full Gaussian-Splatting License applies to those files and their derivatives. [License](submodules/diff-gaussian-rasterization-weight/LICENSE.md)
+- GLM headers are distributed with their license. The stb image writer includes its license in the header. [GLM](submodules/diff-gaussian-rasterization-weight/third_party/glm/copying.txt) · [stb](submodules/diff-gaussian-rasterization-weight/third_party/stbi_image_write.h)
+- The desktop editor adapts the OmniSeg3D-GS viewer, including work derived from Gaussian Splatting and Gaussian Grouping. The PanGaussian changes connect frozen fields, hierarchy selection and persistent PLY edits. The original attribution is retained in the source. [OmniSeg3D-GS license](licenses/OmniSeg3D-GS.txt) · [Gaussian Grouping license](licenses/Gaussian-Grouping.txt)
+- The COLMAP model reader retains the BSD notice of ETH Zurich and UNC Chapel Hill. [Source and license](utils/read_write_model.py)
+- The entity mask adapter uses the Detectron2 configuration and inference interfaces. The external CropFormer and SAM3 packages and their weights are obtained separately under their respective terms. [Detectron2 license](licenses/Detectron2.txt) · [CropFormer](https://github.com/qqlu/Entity) · [SAM3](https://github.com/facebookresearch/sam3)
