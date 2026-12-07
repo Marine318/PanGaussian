@@ -14,13 +14,13 @@
 
 <p align="center">
   <a href="https://marine318.github.io/PanGaussian/#point-clouds"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/hierarchy-turntable.jpg">
-    <img src="docs/assets/hierarchy-turntable.gif" width="100%" alt="Two synchronized views of a typewriter Gaussian point cloud. The left shows its original color. The right cycles through three segmentation levels.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/replica-room-point-cloud.jpg">
+    <img src="docs/assets/replica-room-point-cloud.gif" width="100%" alt="Two views of the same living room Gaussian point cloud. The room cutaway rotates on the left, while a camera inside shows the three predicted levels on the right.">
   </picture></a>
 </p>
 
-<p align="center"><em>The same 70,692 points, from the typewriter housing to the individual keytops. Shown with the original PyTorch model.</em><br>
-<a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the point cloud</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#explore">Inspect the predicted masks</a></p>
+<p align="center"><em><strong>Replica Room-0.</strong> The cutaway and interior view show the same living room as a Gaussian point cloud. Colors in the interior view follow the three levels predicted by the original PyTorch model.</em><br>
+<a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#explore">Inspect the predicted masks</a></p>
 
 We associate 2D masks across registered camera views, then learn a hierarchy of objects and parts on a frozen Gaussian point cloud. Selecting an entity in one view selects the same 3D points throughout the scene.
 
