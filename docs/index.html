@@ -10,14 +10,14 @@
 <meta property="og:title" content="PanGaussian · AAAI 2027">
 <meta property="og:description" content="Explore cross-view segmentation, hierarchical Gaussian point clouds and interactive 3D scene editing.">
 <meta property="og:url" content="https://marine318.github.io/PanGaussian/">
-<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/project-banner.png">
+<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/replica-room-point-cloud.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/instrument-serif-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=room-cloud">
 <script src="cases.js" defer></script>
-<script src="page.js" defer></script>
-<script src="point-cloud.js" defer></script>
+<script src="page.js?v=room-cloud" defer></script>
+<script src="point-cloud.js?v=room-cloud" defer></script>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to paper</a>
@@ -31,25 +31,63 @@
 <div class="hero" id="top">
 <header class="nav shell">
 <a class="brand" href="#top" aria-label="PanGaussian home"><img src="assets/icon.png" alt="" width="34" height="34"><span>PanGaussian</span></a>
-<nav aria-label="Page sections"><a href="#explore">Results</a><a href="#point-clouds">Point clouds</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#citation">Citation</a></nav>
+<nav aria-label="Page sections"><a href="#point-clouds">Point clouds</a><a href="#room-tour">Room tour</a><a href="#explore">Results</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#citation">Citation</a></nav>
 </header>
 <main id="overview" class="shell hero-body">
 <div class="hero-copy">
-<p class="venue"><span class="thread"></span>AAAI 2027</p>
-<h1>Beyond Rendering<span class="sr">:</span><span class="full-title">Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</span></h1>
+<div class="paper-heading"><p class="venue"><span class="thread"></span>AAAI 2027</p>
+<h1>Beyond Rendering<span class="sr">:</span><span class="full-title">Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</span></h1></div>
+<div class="paper-details">
 <div class="byline" aria-label="Authors and affiliation numbers"><span>Tao Ma<sup>1,2</sup></span><span>Chaohui Yu<sup>3,4</sup></span><span>Shu-Yu Chen<sup>2</sup></span><span>Fan Wang<sup>3</sup></span><span>Yu-Kun Lai<sup>5</sup></span><span>Lin Gao<sup>1,2</sup></span></div>
 <details class="affiliations"><summary>Author affiliations</summary><ol><li>University of Chinese Academy of Sciences</li><li>Institute of Computing Technology, Chinese Academy of Sciences</li><li>DAMO Academy, Alibaba Group</li><li>Hupan Lab</li><li>School of Computer Science &amp; Informatics, Cardiff University</li></ol></details>
 <div class="actions"><a class="button primary" href="assets/paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paper"/></svg>Read paper</a>
 <a class="button ghost" href="https://github.com/Marine318/PanGaussian" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>PyTorch code</a>
 <a class="button ghost" href="https://github.com/IGLICT/PanGaussian_Jittor" target="_blank" rel="noopener" title="Opens the Jittor implementation on GitHub. Repository access is required."><svg aria-hidden="true"><use href="#i-code"/></svg>Jittor code<span class="sr"> (repository access required)</span></a></div>
 </div>
-<figure class="paper-teaser">
-  <div class="teaser-label"><span>Typewriter</span><span>70,692 points</span></div>
-  <video id="teaser-video" controls loop muted playsinline preload="none" width="960" height="408" poster="assets/hierarchy-turntable.jpg" aria-label="Typewriter point cloud rotating in step, with original colors on the left and three segmentation levels on the right"><source src="assets/hierarchy-turntable.mp4" type="video/mp4"></video>
-  <figcaption><span>PyTorch reconstruction</span><a href="#point-clouds">Rotate in 3D ↗</a></figcaption>
-</figure>
+</div>
+<section class="hero-cloud" id="point-clouds" aria-labelledby="cloud-title"><div><span id="gaussians" aria-hidden="true"></span>
+<div class="room-head"><div><p class="room-source" id="cloud-source">Replica · Room-0</p><h2 id="cloud-title">Living room point cloud</h2></div><a class="inside-link" href="#room-tour">Tour the reconstructed room ↓</a></div>
+<div class="cloud-lab">
+<div class="cloud-toolbar"><div role="group" class="cloud-subjects" id="cloud-subjects" aria-label="Point cloud subject"><button type="button" data-cloud="living-room" aria-pressed="true">Living room</button><button type="button" data-cloud="typewriter" aria-pressed="false">Typewriter</button><button type="button" data-cloud="vehicle" aria-pressed="false">Toy dozer</button><button type="button" data-cloud="windowsill" aria-pressed="false">Windowsill</button></div><span id="point-count">158,893 points</span></div>
+<div class="cloud-grid"><div class="cloud-stage" id="cloud-stage">
+<img id="cloud-poster" src="assets/point-clouds/living-room-3.webp" alt="Cutaway of the living room Gaussian point cloud at the fine level" width="1100" height="650" fetchpriority="high">
+<canvas id="cloud-canvas" tabindex="0" role="img" aria-label="Rotatable living room Gaussian point cloud" aria-describedby="cloud-help" hidden></canvas>
+<div class="cloud-stage-bar"><span id="cloud-readout">Level 2 · Fine</span><div class="cloud-tools" id="cloud-tools-wrap" role="group" aria-label="Point cloud camera"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="cloud-reset">Reset view</button></div></div></div>
+<div class="cloud-panel"><div id="inside-cloud"><p class="inside-title">Inside the room</p><img id="inside-cloud-image" src="assets/point-clouds/living-room-inside-3.webp" alt="Fine-level point cloud viewed from inside the living room" width="760" height="470"></div><h3>Color by</h3><div id="cloud-levels" aria-label="Point cloud coloring" role="group"></div><p id="cloud-caption">The chair seats, cushions and tabletop carry their own colors at the fine level.</p></div></div></div>
+<p class="cloud-help" id="cloud-help">Drag or use the arrow keys to rotate. Use + and − to zoom, and Home to reset.</p>
+<p id="cloud-credit">Cutaway sampled from 7,104,763 reconstructed Gaussian centers. The ceiling and two near walls are clipped to reveal the furniture. Original PyTorch model · <a href="https://github.com/facebookresearch/Replica-Dataset">Replica Dataset</a> · <a href="https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE">Dataset terms</a></p>
+</div></section>
 </main></div>
 <div class="paper-body">
+<section class="interior-section"><div class="shell"><figure class="room-tour" id="room-tour" aria-labelledby="room-title">
+  <div class="room-head">
+    <div><p class="room-source">Replica · Room-0</p><h2 id="room-title">Inside the reconstruction</h2></div>
+    <label class="room-choice" id="room-view-control" hidden>Camera
+      <select id="room-view">
+        <option value="tour">Moving tour</option><option value="sofas">Armchairs</option>
+        <option value="window">Windows</option><option value="doorway">Doorway</option>
+      </select>
+    </label>
+  </div>
+  <video id="teaser-video" controls loop muted playsinline preload="metadata" width="1080" height="608" poster="assets/replica-living-room.jpg" aria-label="Camera tour through the Replica living room, comparing appearance with three predicted segmentation levels"><source src="assets/replica-living-room.mp4" type="video/mp4"></video>
+  <div class="compare room-compare" id="room-compare" style="--split:44%" hidden>
+    <img id="room-segment" alt="Predicted segmentation of the living room" width="1440" height="810">
+    <div class="rgb-layer"><img id="room-rgb" alt="Living room in the reconstructed colors" width="1440" height="810"></div>
+    <span class="pane-label left">RGB</span><span class="pane-label right" id="room-mode">Fine · L2</span>
+    <div class="separator" aria-hidden="true"><span>‹ ›</span></div>
+    <input id="room-divider" type="range" min="0" max="100" value="44" aria-label="RGB share of room comparison" aria-valuetext="44 percent RGB">
+  </div>
+  <div class="room-settings" id="room-settings" hidden>
+    <div role="group" aria-label="Segmentation level" id="room-levels">
+      <button type="button" data-level="1" aria-pressed="false">Coarse · L0</button>
+      <button type="button" data-level="2" aria-pressed="false">Middle · L1</button>
+      <button type="button" data-level="3" aria-pressed="true">Fine · L2</button>
+    </div><span>Drag the divider to compare.</span>
+  </div>
+  <p class="sr" role="status" id="room-status"></p>
+  <figcaption><span>7.1M-point Gaussian point cloud · Original PyTorch model</span>
+    <span>Scene from <a href="https://github.com/facebookresearch/Replica-Dataset">Replica</a> · <a href="https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE">Dataset license</a></span></figcaption>
+</figure></div></section>
 <section class="shell section explore" id="explore">
 <div class="section-intro"><div><p class="kicker">PyTorch results</p><h2>Cross-view segmentation</h2></div><p>Choose a subject and a part. Drag the divider to compare the original photograph with the mask predicted by PanGaussian.</p></div>
 <div class="case-picker" id="case-picker" role="group" aria-label="Segmentation subject"></div>
@@ -67,17 +105,7 @@
 <p class="case-note" id="case-note" aria-live="polite">Camera 258 is a target view. The query was defined in camera 260.</p>
 <details class="credits"><summary>Image credits</summary><p>Studio photographs are from the authors’ capture. Fortress and Flower photographs are from the <a href="https://bmild.github.io/llff/">Local Light Field Fusion dataset</a> by Mildenhall et al., under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The comparisons pair cropped photographs with PanGaussian predictions for the SPIn-NeRF and NVOS tasks.</p></details>
 </section>
-<section class="cloud-section section" id="point-clouds"><div class="shell"><span id="gaussians" aria-hidden="true"></span>
-<div class="section-intro"><div><p class="kicker">3D hierarchy</p><h2>Gaussian point clouds</h2></div><p>Each dot is a 3D center from the reconstructed Gaussian point cloud. Rotate the point cloud, then switch levels to see which points belong to the same entity or part.</p></div>
-<div class="cloud-lab">
-<div class="cloud-toolbar"><div role="group" class="cloud-subjects" id="cloud-subjects" aria-label="Point cloud subject"><button type="button" data-cloud="typewriter" aria-pressed="true">Typewriter</button><button type="button" data-cloud="vehicle" aria-pressed="false">Toy dozer</button><button type="button" data-cloud="windowsill" aria-pressed="false">Windowsill</button></div><span id="point-count">70,692 points</span></div>
-<div class="cloud-grid"><div class="cloud-stage" id="cloud-stage">
-<img id="cloud-poster" src="assets/point-clouds/typewriter-3.webp" alt="Fine-level point cloud of the typewriter, with distinct keytops" width="960" height="650" loading="lazy">
-<canvas id="cloud-canvas" tabindex="0" role="img" aria-label="Rotatable typewriter point cloud" aria-describedby="cloud-help" hidden></canvas>
-<div class="cloud-stage-bar"><span id="cloud-readout">Level 2 · Fine</span><div class="cloud-tools" id="cloud-tools-wrap" role="group" aria-label="Point cloud camera"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="cloud-reset">Reset view</button></div></div></div>
-<div class="cloud-panel"><h3>Color by</h3><div id="cloud-levels" aria-label="Point cloud coloring" role="group"></div><p id="cloud-caption">At the fine level, the keytops separate from the body and the curved type basket.</p></div></div></div>
-<p class="cloud-help" id="cloud-help">Drag to rotate. Use the arrow keys to rotate, + and − to zoom, and Home to reset.</p>
-</div></section>
+
 <section class="method section" id="method"><div class="shell"><div class="section-intro"><div><p class="kicker">Method</p><h2>Mask association and hierarchy</h2></div><p>PanGaussian lifts class-agnostic masks from posed images onto a frozen 3D Gaussian scene. Each entity keeps a common identity across cameras as its parts are resolved.</p></div>
 <details class="abstract"><summary>Read the paper abstract</summary><p>Humans perceive the structured 3D world with inherent hierarchical features, ranging from coarse-grained (holistic) to fine-grained (local). To endow computer vision systems with similar perceptual capabilities, we propose PanGaussian, a generalizable framework for multi-granularity (coarse-grained to local) scene segmentation and understanding based on 3D Gaussian Splatting. Addressing the challenge of generalizable 3D scene understanding, we leverage 2D class-agnostic instance segmentation and hierarchical segmentation techniques, lifting and aggregating these predictions to construct a globally consistent 3D feature field. To tackle the multi-view and hierarchical inconsistencies inherent in lifting 2D segmentation to 3D space, we reframe cross-view mask association as a global graph-matching problem: an Instance Global Mask Graph, built over all 2D masks from all views, unifies mask identities in a single global pass; a 3D-guided Hierarchical Tree then propagates the resolved identities top-down across granularities. This design delivers global consistency without the adjacent-view heuristics or contrastive-only remedies of prior work. Extensive experiments, including newly introduced cross-view consistency benchmarks (CV-MMR and Mask Association Recall@K) demonstrate that PanGaussian achieves state-of-the-art performance on multiple scene segmentation tasks. Moreover, our unified framework enables a wide range of efficient 3D scene editing applications. This work extends the capability boundaries of 3DGS, evolving it from a tool for high-quality rendering into a general-purpose representation that supports deep scene understanding and editing. We will release the code to facilitate future research.</p></details>
 <figure class="diagram"><a href="assets/pipeline.webp" id="figure-link" aria-label="Enlarge the PanGaussian pipeline diagram"><img src="assets/pipeline.webp" width="2000" height="813" loading="lazy" alt="Posed images and 2D masks are linked by the Instance Global Mask Graph. A 3D-guided hierarchy refines each parent into its parts."><span class="zoom"><svg aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></a></figure>

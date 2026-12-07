@@ -1,15 +1,75 @@
 (() => {
   const get = id => document.getElementById(id);
   const teaser = get('teaser-video');
-  if (teaser && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const visible = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        visible.disconnect();
+  const view = get('room-view');
+  const comparison = get('room-compare');
+  const settings = get('room-settings');
+  const divider = get('room-divider');
+  const levelButtons = [...get('room-levels').querySelectorAll('button')];
+  let chosenLevel = 3;
+  let roomRequest = 0;
+  let observer;
+  const prefersStill = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!prefersStill.matches && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting) && view.value === 'tour') {
+        observer.disconnect();
         teaser.play().catch(() => {});
       }
-    }, {threshold: .35});
-    visible.observe(teaser);
+    }, {threshold: .25});
+    observer.observe(teaser);
   }
+  get('room-view-control').hidden = false;
+
+  async function showRoom() {
+    const request = ++roomRequest;
+    const camera = view.value;
+    const isTour = camera === 'tour';
+    observer?.disconnect();
+    if (isTour) {
+      comparison.hidden = true;
+      settings.hidden = true;
+      teaser.hidden = false;
+      get('room-status').textContent = '';
+      teaser.play().catch(() => {});
+      return;
+    }
+    teaser.pause();
+    const level = chosenLevel;
+    const urls = [0, level].map(index => 'assets/room0-' + camera + '-' + index + '.webp');
+    try {
+      await Promise.all(urls.map(src => {
+        const image = new Image();
+        image.src = src;
+        return image.decode();
+      }));
+    } catch {
+      if (request === roomRequest) get('room-status').textContent = 'This view could not be loaded. Choose another camera to retry.';
+      return;
+    }
+    if (request !== roomRequest) return;
+    const levelName = levelButtons[level - 1].textContent;
+    const cameraName = view.selectedOptions[0].textContent;
+    get('room-rgb').src = urls[0];
+    get('room-rgb').alt = 'Reconstructed living room. ' + cameraName + '.';
+    get('room-segment').src = urls[1];
+    get('room-segment').alt = levelName + ' segmentation. ' + cameraName + '.';
+    get('room-mode').textContent = levelName;
+    levelButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.level) === level)));
+    teaser.hidden = true;
+    comparison.hidden = false;
+    settings.hidden = false;
+    get('room-status').textContent = cameraName + '. ' + levelName + '.';
+  }
+  view.addEventListener('change', showRoom);
+  levelButtons.forEach(button => button.addEventListener('click', () => {
+    chosenLevel = Number(button.dataset.level);
+    showRoom();
+  }));
+  divider.addEventListener('input', () => {
+    comparison.style.setProperty('--split', divider.value + '%');
+    divider.setAttribute('aria-valuetext', divider.value + ' percent RGB');
+  });
   const picker = get('case-picker');
   const levels = get('levels');
   const views = get('views');

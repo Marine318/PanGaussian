@@ -8,6 +8,13 @@
   const defaultHelp = help.textContent;
   const labels = ['Appearance', 'L0 · Coarse', 'L1 · Middle', 'L2 · Fine'];
   const descriptions = {
+    'living-room': {
+      name: 'Living room', source: 'Replica · Room-0', count: 158893, radius: 1.15, pitch: .60, pointSizes: true,
+      notes: ['The coffee table sits between two sofas, with armchairs against the windows.',
+        'The sofas, armchairs and coffee table form distinct entities across the room.',
+        'The seat cushions and tabletop can be inspected separately from the larger pieces of furniture.',
+        'The chair seats, cushions and tabletop carry their own colors at the fine level.']
+    },
     typewriter: {
       name: 'Typewriter', count: 70692, radius: 1.65,
       notes: ['The round keys, typebars and roller are visible in the original point colors.',
@@ -31,7 +38,7 @@
     }
   };
   const cache = new Map();
-  let key = 'typewriter', level = 3, cloud = null, yaw = 0, pitch = 0, zoom = 1;
+  let key = 'living-room', level = 3, cloud = null, yaw = 0, pitch = 0, zoom = 1;
   let scheduled = false, started = false, loadId = 0, drag = null;
 
   function webglRenderer() {
@@ -48,6 +55,7 @@
     gl.attachShader(program, compile(gl.VERTEX_SHADER, `
       attribute vec3 pos;
       attribute vec3 color;
+      attribute float pointRadius;
       uniform vec4 angles;
       uniform vec2 extent;
       uniform float diameter;
@@ -58,7 +66,7 @@
         float y = angles.z * pos.y - angles.w * z;
         z = angles.w * pos.y + angles.z * z;
         gl_Position = vec4(x * extent.x, y * extent.y, -z / 15.0, 1.0);
-        gl_PointSize = diameter;
+        gl_PointSize = diameter * pointRadius;
         rgb = color * (.84 + .16 * clamp((z + 1.0) / 2.0, 0.0, 1.0));
       }`));
     gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `
@@ -76,6 +84,7 @@
     gl.clearColor(24/255, 33/255, 36/255, 1);
     const position = gl.getAttribLocation(program, 'pos');
     const color = gl.getAttribLocation(program, 'color');
+    const radiusAttribute = gl.getAttribLocation(program, 'pointRadius');
     const angles = gl.getUniformLocation(program, 'angles');
     const extent = gl.getUniformLocation(program, 'extent');
     const diameter = gl.getUniformLocation(program, 'diameter');
@@ -88,12 +97,19 @@
       if (previous !== cloud) {
         gl.bufferData(gl.ARRAY_BUFFER, cloud.raw, gl.STATIC_DRAW);
         gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
+        if (cloud.sizes) {
+          gl.enableVertexAttribArray(radiusAttribute);
+          gl.vertexAttribPointer(radiusAttribute, 1, gl.UNSIGNED_BYTE, false, 0, cloud.n * 24);
+        } else {
+          gl.disableVertexAttribArray(radiusAttribute);
+          gl.vertexAttrib1f(radiusAttribute, 1);
+        }
         previous = cloud;
       }
       gl.vertexAttribPointer(color, 3, gl.UNSIGNED_BYTE, true, 0, cloud.n * (12 + 3*level));
       gl.uniform4f(angles, Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch));
       gl.uniform2f(extent, .8*zoom*canvas.height/canvas.width, .8*zoom);
-      gl.uniform1f(diameter, 2 * descriptions[key].radius * canvas.height / 650 * Math.sqrt(zoom));
+      gl.uniform1f(diameter, 2 * (cloud.sizes ? 1/32 : descriptions[key].radius) * canvas.height / 650 * Math.sqrt(zoom));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, cloud.n);
@@ -114,9 +130,10 @@
       depth.fill(-Infinity);
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const scale = h * .4 * zoom, pos = cloud.pos, colors = cloud.colors;
-      const start = level*cloud.n*3, radius = Math.max(.8, descriptions[key].radius*h/650*Math.sqrt(zoom));
-      const cutoff = (radius + .28)**2;
+      const start = level*cloud.n*3, displayScale = h/650*Math.sqrt(zoom);
       for (let i = 0; i < pos.length; i+=3) {
+        const radius = Math.max(.6, (cloud.sizes ? cloud.sizes[i/3]/32 : descriptions[key].radius) * displayScale);
+        const cutoff = (radius + .28)**2;
         const x = pos[i]*cy+pos[i+2]*sy, z = -pos[i]*sy+pos[i+2]*cy;
         const px = w*.5+x*scale, py = h*.5-(pos[i+1]*cp-z*sp)*scale;
         const pz = pos[i+1]*sp+z*cp;
@@ -147,7 +164,7 @@
   function repaint() {
     if (!scheduled) { scheduled=true; requestAnimationFrame(draw); }
   }
-  function reset() { yaw=0; pitch=0; zoom=1; repaint(); }
+  function reset() { yaw=0; pitch=descriptions[key].pitch || 0; zoom=1; repaint(); }
   function scale(by) { zoom=Math.min(3.8,Math.max(.55,zoom*by)); repaint(); }
   function orbit(dx,dy) { yaw+=dx; pitch=Math.max(-1.5,Math.min(1.5,pitch+dy)); repaint(); }
 
@@ -162,8 +179,9 @@
         cache.set(key, fetch('assets/point-clouds/'+key+'.bin').then(async response => {
           if (!response.ok) throw new Error('Point data unavailable');
           const raw=await response.arrayBuffer(), n=descriptions[requested].count;
-          if (raw.byteLength !== n*24) throw new Error('Incomplete point data');
-          return {raw,n,pos:new Float32Array(raw,0,n*3),colors:new Uint8Array(raw,n*12)};
+          const hasSizes = Boolean(descriptions[requested].pointSizes);
+          if (raw.byteLength !== n*(hasSizes ? 25 : 24)) throw new Error('Incomplete point data');
+          return {raw,n,pos:new Float32Array(raw,0,n*3),colors:new Uint8Array(raw,n*12,n*12),sizes:hasSizes ? new Uint8Array(raw,n*24,n) : null};
         }).catch(err => { cache.delete(requested); throw err; }));
       }
       const data=await cache.get(key);
@@ -181,6 +199,11 @@
   function updateLevel() {
     const info=descriptions[key];
     const name=level ? ('Level '+(level-1)+' · '+['Coarse','Middle','Fine'][level-1]) : 'Appearance';
+    if (key === 'living-room') {
+      const inside = get('inside-cloud-image');
+      inside.src = 'assets/point-clouds/living-room-inside-'+level+'.webp';
+      inside.alt = 'Living room point cloud from inside the room, '+name.toLowerCase();
+    }
     get('cloud-readout').textContent=name;
     get('cloud-caption').textContent=info.notes[level];
     poster.src='assets/point-clouds/'+key+'-'+level+'.webp';
@@ -192,6 +215,11 @@
   function updateObject() {
     const info=descriptions[key];
     document.querySelectorAll('[data-cloud]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.cloud===key)));
+    const isRoom = key === 'living-room';
+    get('inside-cloud').hidden = !isRoom;
+    get('cloud-credit').hidden = !isRoom;
+    get('cloud-title').textContent = info.name+' point cloud';
+    get('cloud-source').textContent = info.source || 'Studio capture';
     get('point-count').textContent=info.count.toLocaleString('en-US')+' points';
     controls.replaceChildren(...labels.map((label,i) => {
       const b=document.createElement('button'); b.type='button';
