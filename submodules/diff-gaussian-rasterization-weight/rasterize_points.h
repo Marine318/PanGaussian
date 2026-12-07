@@ -1,0 +1,96 @@
+/*
+ * Copyright (C) 2023, Inria
+ * GRAPHDECO research group, https://team.inria.fr/graphdeco
+ * All rights reserved.
+ *
+ * This software is free for non-commercial, research and evaluation use 
+ * under the terms of the LICENSE.md file.
+ *
+ * For inquiries contact  george.drettakis@inria.fr
+ */
+
+#pragma once
+#include <torch/extension.h>
+#include <cstdio>
+#include <functional>
+#include <tuple>
+#include <string>
+
+std::function<char*(size_t)> resizeFunctional(torch::Tensor& tensor);
+	
+std::tuple<int,torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor>
+RasterizeGaussiansCUDA(
+	const torch::Tensor& background,
+	const torch::Tensor& means3D,
+    const torch::Tensor& colors,
+    const torch::Tensor& opacity,
+	const torch::Tensor& scales,
+	const torch::Tensor& rotations,
+	const float scale_modifier,
+	const torch::Tensor& cov3D_precomp,
+
+    const torch::Tensor& extra_attrs, // note
+    const int attr_degree, // note
+
+	const torch::Tensor& viewmatrix,
+	const torch::Tensor& projmatrix,
+	const float tan_fovx, 
+	const float tan_fovy,
+    const int image_height,
+    const int image_width,
+	const torch::Tensor& sh,
+	const int degree,
+	const torch::Tensor& campos,
+	const bool prefiltered,
+	const bool use_filter,
+	const bool debug);
+
+std::tuple<torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor>
+ RasterizeGaussiansBackwardCUDA(
+ 	const torch::Tensor& background,
+	const torch::Tensor& means3D,
+	const torch::Tensor& radii,
+    const torch::Tensor& colors,
+	const torch::Tensor& scales,
+	const torch::Tensor& rotations,
+    const torch::Tensor& extra_attrs, // note
+	const float scale_modifier,
+	const torch::Tensor& cov3D_precomp,
+	const torch::Tensor& viewmatrix,
+    const torch::Tensor& projmatrix,
+	const float tan_fovx, 
+	const float tan_fovy,
+    const torch::Tensor& dL_dout_color,
+    const torch::Tensor& dL_dout_extra, // note
+	const torch::Tensor& sh,
+	const int degree,
+	const torch::Tensor& campos,
+	const torch::Tensor& geomBuffer,
+	const int R,
+	const torch::Tensor& binningBuffer,
+	const torch::Tensor& imageBuffer,
+	const bool debug);
+
+torch::Tensor markVisible(
+		torch::Tensor& means3D,
+		torch::Tensor& viewmatrix,
+		torch::Tensor& projmatrix);
+
+torch::Tensor compute_radius(
+		torch::Tensor& means3D,
+		torch::Tensor& scales,
+		torch::Tensor& rotations,
+		torch::Tensor& viewmatrix,
+		torch::Tensor& projmatrix,
+		const float tan_fovx, 
+		const float tan_fovy,
+		const int image_height,
+		const int image_width
+		);
+std::vector<torch::Tensor> prepare_frozen_view(
+    torch::Tensor xyz, torch::Tensor colors, torch::Tensor opacity, torch::Tensor scales,
+    torch::Tensor rotations, torch::Tensor view, torch::Tensor proj, torch::Tensor center,
+    int width, int height, float tanx, float tany);
+std::vector<torch::Tensor> sampled_weights(
+    torch::Tensor pixels, int width, int height, torch::Tensor ranges, torch::Tensor list,
+    torch::Tensor global_ids, torch::Tensor xy, torch::Tensor conic);
