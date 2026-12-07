@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanGaussian — Beyond Rendering · AAAI 2027</title>
+<meta name="description" content="PanGaussian learns a hierarchy of 3D Gaussian features for cross-view segmentation and interactive scene editing. AAAI 2027.">
+<meta name="theme-color" content="#111b1c">
+<link rel="canonical" href="https://marine318.github.io/PanGaussian/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PanGaussian · AAAI 2027">
+<meta property="og:description" content="Explore cross-view segmentation, hierarchical Gaussian point clouds and interactive 3D scene editing.">
+<meta property="og:url" content="https://marine318.github.io/PanGaussian/">
+<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/project-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/instrument-serif-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="cases.js" defer></script>
+<script src="page.js" defer></script>
+<script src="point-cloud.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to paper</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V21H6zM14 3.5V8h4M9 12h6M9 15.5h6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3.3-12-3.4 14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M5 15v5h14v-5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4H4v12h4"/></symbol>
+</defs></svg>
+<div class="hero" id="top">
+<header class="nav shell">
+<a class="brand" href="#top" aria-label="PanGaussian home"><img src="assets/icon.png" alt="" width="34" height="34"><span>PanGaussian</span></a>
+<nav aria-label="Page sections"><a href="#explore">Results</a><a href="#point-clouds">Point clouds</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#citation">Citation</a></nav>
+</header>
+<main id="overview" class="shell hero-body">
+<div class="hero-copy">
+<p class="venue"><span class="thread"></span>AAAI 2027</p>
+<h1>Beyond Rendering<span class="sr">:</span><span class="full-title">Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</span></h1>
+<div class="byline" aria-label="Authors and affiliation numbers"><span>Tao Ma<sup>1,2</sup></span><span>Chaohui Yu<sup>3,4</sup></span><span>Shu-Yu Chen<sup>2</sup></span><span>Fan Wang<sup>3</sup></span><span>Yu-Kun Lai<sup>5</sup></span><span>Lin Gao<sup>1,2</sup></span></div>
+<details class="affiliations"><summary>Author affiliations</summary><ol><li>University of Chinese Academy of Sciences</li><li>Institute of Computing Technology, Chinese Academy of Sciences</li><li>DAMO Academy, Alibaba Group</li><li>Hupan Lab</li><li>School of Computer Science &amp; Informatics, Cardiff University</li></ol></details>
+<div class="actions"><a class="button primary" href="assets/paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paper"/></svg>Read paper</a>
+<a class="button ghost" href="https://github.com/Marine318/PanGaussian" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>PyTorch code</a>
+<a class="button ghost" href="https://github.com/IGLICT/PanGaussian_Jittor" target="_blank" rel="noopener" title="Opens the Jittor implementation on GitHub. Repository access is required."><svg aria-hidden="true"><use href="#i-code"/></svg>Jittor code<span class="sr"> (repository access required)</span></a></div>
+</div>
+<figure class="hero-art"><div class="gridfield" aria-hidden="true"></div><span class="reg one" aria-hidden="true"></span><span class="reg two" aria-hidden="true"></span><span class="reg three" aria-hidden="true"></span><span class="reg four" aria-hidden="true"></span><img class="hero-mark" src="assets/pangaussian-hero.webp" width="1120" height="1120" alt="The PanGaussian mark. Mint, lavender and peach clouds of ellipsoids form the letter P." fetchpriority="high">
+<figcaption><span>PanGaussian</span><a href="assets/pangaussian-mark.png" download="PanGaussian-mark.png" aria-label="Download the PanGaussian mark as a transparent PNG" title="Download the PanGaussian mark"><svg aria-hidden="true"><use href="#i-down"/></svg></a></figcaption></figure>
+</main></div>
+<div class="paper-body">
+<section class="shell section explore" id="explore">
+<div class="section-intro"><div><p class="kicker">Cross-view segmentation</p><h2>Objects, down to a single key.</h2></div><p>Choose a subject and a part. Drag the divider to compare the original photograph with the mask predicted by PanGaussian.</p></div>
+<div class="case-picker" id="case-picker" role="group" aria-label="Segmentation subject"></div>
+<div class="viewer">
+<div class="compare" id="compare" style="--split:27%">
+<img id="segment" src="assets/queries/typewriter-4-258-overlay.webp" width="1024" height="768" alt="Typewriter prediction in camera 258">
+<div class="rgb-layer"><img id="rgb" src="assets/queries/typewriter-4-258-rgb.webp" width="1024" height="768" alt="Matching photograph of the typewriter"></div>
+<span class="pane-label left">RGB</span><span id="level-tag" class="pane-label right">Whole machine</span>
+<div class="separator" aria-hidden="true"><span>‹ ›</span></div><input id="wipe" type="range" min="0" max="100" value="27" aria-label="RGB share of comparison" aria-valuetext="27 percent RGB"></div>
+<div class="viewer-panel">
+<div><p class="kicker" id="case-source">Studio</p><h3 id="case-name">Typewriter</h3><p id="level-copy">The housing, carriage and keyboard are selected together.</p></div>
+<fieldset id="selection-field"><legend>Selection</legend><div class="levels" id="levels"></div></fieldset>
+<fieldset><legend>Camera view</legend><div class="views" id="views"></div></fieldset>
+<a class="mask-link" id="mask-link" href="assets/queries/typewriter-4-258-mask.png" target="_blank" rel="noopener">Open full-frame binary mask ↗</a></div></div>
+<p class="case-note" id="case-note" aria-live="polite">Camera 258 is a target view. The query was defined in camera 260.</p>
+<details class="credits"><summary>Image credits</summary><p>Studio photographs are from the authors’ capture. Fortress and Flower photographs are from the <a href="https://bmild.github.io/llff/">Local Light Field Fusion dataset</a> by Mildenhall et al., under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. The comparisons pair cropped photographs with PanGaussian predictions for the SPIn-NeRF and NVOS tasks.</p></details>
+</section>
+<section class="cloud-section section" id="point-clouds"><div class="shell"><span id="gaussians" aria-hidden="true"></span>
+<div class="section-intro"><div><p class="kicker">3D hierarchy</p><h2>Gaussian point clouds.</h2></div><p>Each dot is a 3D center from the reconstructed Gaussian point cloud. Rotate the point cloud, then switch levels to see which points belong to the same entity or part.</p></div>
+<div class="cloud-lab">
+<div class="cloud-toolbar"><div role="group" class="cloud-subjects" id="cloud-subjects" aria-label="Point cloud subject"><button type="button" data-cloud="typewriter" aria-pressed="true">Typewriter</button><button type="button" data-cloud="vehicle" aria-pressed="false">Toy dozer</button><button type="button" data-cloud="windowsill" aria-pressed="false">Windowsill</button></div><span id="point-count">70,692 points</span></div>
+<div class="cloud-grid"><div class="cloud-stage" id="cloud-stage">
+<img id="cloud-poster" src="assets/point-clouds/typewriter-3.webp" alt="Fine-level point cloud of the typewriter, with distinct keytops" width="960" height="650" loading="lazy">
+<canvas id="cloud-canvas" tabindex="0" role="img" aria-label="Rotatable typewriter point cloud" aria-describedby="cloud-help" hidden></canvas>
+<div class="cloud-stage-bar"><span id="cloud-readout">Level 2 · Fine</span><div class="cloud-tools" id="cloud-tools-wrap" role="group" aria-label="Point cloud camera"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="cloud-reset">Reset view</button></div></div></div>
+<div class="cloud-panel"><h3>Color by</h3><div id="cloud-levels" aria-label="Point cloud coloring" role="group"></div><p id="cloud-caption">At the fine level, the keytops separate from the body and the curved type basket.</p></div></div></div>
+<p class="cloud-help" id="cloud-help">Drag to rotate. Use the arrow keys to rotate, + and − to zoom, and Home to reset.</p>
+</div></section>
+<section class="method section" id="method"><div class="shell"><div class="section-intro"><div><p class="kicker">Method</p><h2>From pixels to parts.</h2></div><p>PanGaussian lifts class-agnostic masks from posed images onto a frozen 3D Gaussian scene. Each entity keeps a common identity across cameras as its parts are resolved.</p></div>
+<details class="abstract"><summary>Read the paper abstract</summary><p>Humans perceive the structured 3D world with inherent hierarchical features, ranging from coarse-grained (holistic) to fine-grained (local). To endow computer vision systems with similar perceptual capabilities, we propose PanGaussian, a generalizable framework for multi-granularity (coarse-grained to local) scene segmentation and understanding based on 3D Gaussian Splatting. Addressing the challenge of generalizable 3D scene understanding, we leverage 2D class-agnostic instance segmentation and hierarchical segmentation techniques, lifting and aggregating these predictions to construct a globally consistent 3D feature field. To tackle the multi-view and hierarchical inconsistencies inherent in lifting 2D segmentation to 3D space, we reframe cross-view mask association as a global graph-matching problem: an Instance Global Mask Graph, built over all 2D masks from all views, unifies mask identities in a single global pass; a 3D-guided Hierarchical Tree then propagates the resolved identities top-down across granularities. This design delivers global consistency without the adjacent-view heuristics or contrastive-only remedies of prior work. Extensive experiments, including newly introduced cross-view consistency benchmarks (CV-MMR and Mask Association Recall@K) demonstrate that PanGaussian achieves state-of-the-art performance on multiple scene segmentation tasks. Moreover, our unified framework enables a wide range of efficient 3D scene editing applications. This work extends the capability boundaries of 3DGS, evolving it from a tool for high-quality rendering into a general-purpose representation that supports deep scene understanding and editing. We will release the code to facilitate future research.</p></details>
+<figure class="diagram"><a href="assets/pipeline.webp" id="figure-link" aria-label="Enlarge the PanGaussian pipeline diagram"><img src="assets/pipeline.webp" width="2000" height="813" loading="lazy" alt="Posed images and 2D masks are linked by the Instance Global Mask Graph. A 3D-guided hierarchy refines each parent into its parts."><span class="zoom"><svg aria-hidden="true"><use href="#i-expand"/></svg>Enlarge</span></a></figure>
+<div class="method-notes"><article><span class="swatch mint"></span><h3>Lift the masks</h3><p>Project instance and multi-granularity 2D masks onto the Gaussians visible in each camera.</p></article><article><span class="swatch violet"></span><h3>Link across views</h3><p>The Instance Global Mask Graph groups masks observing the same entity. Its communities supervise the 3D semantic field.</p></article><article><span class="swatch peach"></span><h3>Refine the hierarchy</h3><p>A 3D-guided tree combines 2D containment with 3D topology to split parent entities into progressively finer parts.</p></article></div>
+</div></section>
+<section class="shell section" id="demos"><div class="section-intro"><div><p class="kicker">Demonstrations</p><h2>See the edits in motion.</h2></div><p>Watch the authors’ recordings of the segmentation hierarchy and an object removal in a reconstructed outdoor scene.</p></div>
+<div class="films">
+<figure><video controls preload="none" playsinline poster="assets/granularity-poster.webp" aria-label="Multi-granularity segmentation recording"><source src="assets/granularity.mp4" type="video/mp4"></video><figcaption><h3>Multi-granularity segmentation</h3><p>Inspect a reconstructed scene at successively finer levels.</p></figcaption></figure>
+<figure><video controls preload="none" playsinline poster="assets/editing-poster.webp" aria-label="Sculpture removal and inpainting recording"><source src="assets/editing.mp4" type="video/mp4"></video><figcaption><h3>Object removal and repair</h3><p>Select a stone bear, remove it and inspect the filled background.</p></figcaption></figure>
+</div>
+</section>
+<section class="citation section" id="citation"><div class="shell cite-grid"><div><p class="kicker">Citation</p><h2>Cite this work.</h2><p>Accepted at the AAAI Conference on Artificial Intelligence, 2027.</p></div><div class="bib"><div class="bib-top"><span>BibTeX</span><button id="copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre><code id="bib">@inproceedings{ma2027pangaussian,
+  title = {Beyond Rendering: Panoptic Multi-Granularity
+           Segmentation for Interactive 3D Scene Editing},
+  author = {Ma, Tao and Yu, Chaohui and Chen, Shu-Yu
+            and Wang, Fan and Lai, Yu-Kun and Gao, Lin},
+  booktitle = {Proceedings of the AAAI Conference
+               on Artificial Intelligence},
+  year = {2027}
+}</code></pre><span class="sr" id="copy-status" aria-live="polite"></span></div></div></section>
+</div>
+<footer class="shell"><a class="brand" href="#top"><img src="assets/icon.png" width="27" height="27" alt="">PanGaussian</a><span>AAAI 2027</span><a href="#top">Back to top</a></footer>
+<dialog id="diagram-dialog" aria-label="Full-size method diagram"><div class="dialog-bar"><span>PanGaussian pipeline</span><button type="button" id="close-figure">Close</button></div><div class="dialog-image"><img src="assets/pipeline.webp" alt="Full-size PanGaussian method diagram"></div></dialog>
+</body></html>
