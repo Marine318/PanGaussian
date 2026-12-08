@@ -10,6 +10,16 @@
   let roomRequest = 0;
   let observer;
   const prefersStill = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = get('room-motion');
+  if (!prefersStill.matches && 'IntersectionObserver' in window) {
+    const startMotion = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        startMotion.disconnect();
+        motion.play().catch(() => {});
+      }
+    }, {threshold: .1});
+    startMotion.observe(motion);
+  }
   if (!prefersStill.matches && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting) && view.value === 'tour') {

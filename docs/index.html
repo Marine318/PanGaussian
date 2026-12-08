@@ -10,13 +10,13 @@
 <meta property="og:title" content="PanGaussian · AAAI 2027">
 <meta property="og:description" content="Explore cross-view segmentation, hierarchical Gaussian point clouds and interactive 3D scene editing.">
 <meta property="og:url" content="https://marine318.github.io/PanGaussian/">
-<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/room0-hierarchy-preview.jpg">
+<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/room0-cutaway-loop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/instrument-serif-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=room-matrix-1">
+<link rel="stylesheet" href="style.css?v=cutaway-loop">
 <script src="cases.js" defer></script>
-<script src="page.js?v=room-cloud" defer></script>
+<script src="page.js?v=cutaway-loop" defer></script>
 <script src="point-cloud.js?v=room-cloud" defer></script>
 </head>
 <body>
@@ -49,106 +49,15 @@
 <section class="room-comparison" id="room-comparison" aria-labelledby="comparison-title">
   <div class="room-head">
     <div><p class="room-source">Replica · Room-0</p><h2 id="comparison-title">Living room reconstruction</h2></div>
-    <fieldset class="scene-cameras"><legend class="sr">Living room viewpoint</legend>
-      <label><input type="radio" name="room-camera" id="seat-30" checked><span>Armchairs</span></label>
-      <label><input type="radio" name="room-camera" id="seat-130"><span>Windows</span></label>
-      <label><input type="radio" name="room-camera" id="seat-852"><span>Doorway</span></label>
-    </fieldset>
+    <a class="inside-link" href="#point-clouds">Rotate the point cloud ↓</a>
   </div>
-  <table class="scene-matrix" data-camera="30" aria-label="Living room, armchairs view">
-    <thead><tr><th scope="col" width="50%">Gaussian point cloud</th><th scope="col" width="50%">3DGS rendering</th></tr></thead>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">Original color</th></tr>
-      <tr>
-        <td><a href="assets/room0-30-cloud-rgb.webp"><img src="assets/room0-30-cloud-rgb.webp" width="1200" height="750" alt="Gaussian point cloud, original color, armchairs view" fetchpriority="high"></a></td>
-        <td><a href="assets/room0-30-render.webp"><img src="assets/room0-30-render.webp" width="1200" height="750" alt="3DGS rendering, original color, armchairs view" fetchpriority="high"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L0 · Coarse segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-30-cloud-l0.webp"><img src="assets/room0-30-cloud-l0.webp" width="1200" height="750" alt="Gaussian point cloud, l0 · coarse segmentation, armchairs view" loading="lazy"></a></td>
-        <td><a href="assets/room0-30-splat-l0.webp"><img src="assets/room0-30-splat-l0.webp" width="1200" height="750" alt="3DGS rendering, l0 · coarse segmentation, armchairs view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L1 · Middle segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-30-cloud-l1.webp"><img src="assets/room0-30-cloud-l1.webp" width="1200" height="750" alt="Gaussian point cloud, l1 · middle segmentation, armchairs view" loading="lazy"></a></td>
-        <td><a href="assets/room0-30-splat-l1.webp"><img src="assets/room0-30-splat-l1.webp" width="1200" height="750" alt="3DGS rendering, l1 · middle segmentation, armchairs view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L2 · Fine segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-30-cloud.webp"><img src="assets/room0-30-cloud.webp" width="1200" height="750" alt="Gaussian point cloud, l2 · fine segmentation, armchairs view" loading="lazy"></a></td>
-        <td><a href="assets/room0-30-splat-l2.webp"><img src="assets/room0-30-splat-l2.webp" width="1200" height="750" alt="3DGS rendering, l2 · fine segmentation, armchairs view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-  </table>
-  <table class="scene-matrix" data-camera="130" aria-label="Living room, windows view">
-    <thead><tr><th scope="col" width="50%">Gaussian point cloud</th><th scope="col" width="50%">3DGS rendering</th></tr></thead>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">Original color</th></tr>
-      <tr>
-        <td><a href="assets/room0-130-cloud-rgb.webp"><img src="assets/room0-130-cloud-rgb.webp" width="1200" height="750" alt="Gaussian point cloud, original color, windows view" loading="lazy"></a></td>
-        <td><a href="assets/room0-130-render.webp"><img src="assets/room0-130-render.webp" width="1200" height="750" alt="3DGS rendering, original color, windows view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L0 · Coarse segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-130-cloud-l0.webp"><img src="assets/room0-130-cloud-l0.webp" width="1200" height="750" alt="Gaussian point cloud, l0 · coarse segmentation, windows view" loading="lazy"></a></td>
-        <td><a href="assets/room0-130-splat-l0.webp"><img src="assets/room0-130-splat-l0.webp" width="1200" height="750" alt="3DGS rendering, l0 · coarse segmentation, windows view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L1 · Middle segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-130-cloud-l1.webp"><img src="assets/room0-130-cloud-l1.webp" width="1200" height="750" alt="Gaussian point cloud, l1 · middle segmentation, windows view" loading="lazy"></a></td>
-        <td><a href="assets/room0-130-splat-l1.webp"><img src="assets/room0-130-splat-l1.webp" width="1200" height="750" alt="3DGS rendering, l1 · middle segmentation, windows view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L2 · Fine segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-130-cloud.webp"><img src="assets/room0-130-cloud.webp" width="1200" height="750" alt="Gaussian point cloud, l2 · fine segmentation, windows view" loading="lazy"></a></td>
-        <td><a href="assets/room0-130-splat-l2.webp"><img src="assets/room0-130-splat-l2.webp" width="1200" height="750" alt="3DGS rendering, l2 · fine segmentation, windows view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-  </table>
-  <table class="scene-matrix" data-camera="852" aria-label="Living room, doorway view">
-    <thead><tr><th scope="col" width="50%">Gaussian point cloud</th><th scope="col" width="50%">3DGS rendering</th></tr></thead>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">Original color</th></tr>
-      <tr>
-        <td><a href="assets/room0-852-cloud-rgb.webp"><img src="assets/room0-852-cloud-rgb.webp" width="1200" height="750" alt="Gaussian point cloud, original color, doorway view" loading="lazy"></a></td>
-        <td><a href="assets/room0-852-render.webp"><img src="assets/room0-852-render.webp" width="1200" height="750" alt="3DGS rendering, original color, doorway view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L0 · Coarse segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-852-cloud-l0.webp"><img src="assets/room0-852-cloud-l0.webp" width="1200" height="750" alt="Gaussian point cloud, l0 · coarse segmentation, doorway view" loading="lazy"></a></td>
-        <td><a href="assets/room0-852-splat-l0.webp"><img src="assets/room0-852-splat-l0.webp" width="1200" height="750" alt="3DGS rendering, l0 · coarse segmentation, doorway view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L1 · Middle segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-852-cloud-l1.webp"><img src="assets/room0-852-cloud-l1.webp" width="1200" height="750" alt="Gaussian point cloud, l1 · middle segmentation, doorway view" loading="lazy"></a></td>
-        <td><a href="assets/room0-852-splat-l1.webp"><img src="assets/room0-852-splat-l1.webp" width="1200" height="750" alt="3DGS rendering, l1 · middle segmentation, doorway view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L2 · Fine segmentation</th></tr>
-      <tr>
-        <td><a href="assets/room0-852-cloud.webp"><img src="assets/room0-852-cloud.webp" width="1200" height="750" alt="Gaussian point cloud, l2 · fine segmentation, doorway view" loading="lazy"></a></td>
-        <td><a href="assets/room0-852-splat-l2.webp"><img src="assets/room0-852-splat-l2.webp" width="1200" height="750" alt="3DGS rendering, l2 · fine segmentation, doorway view" loading="lazy"></a></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="scene-caption"><span>Original PyTorch model. Both columns use the same camera and the same color for each predicted label at a given level.</span><a href="#point-clouds">Explore the 3D point cloud ↓</a></p>
+  <figure>
+    <video id="room-motion" controls loop muted playsinline preload="metadata" width="1120" height="952" poster="assets/room0-cutaway-loop.jpg" aria-label="Moving Room-0 cutaway and indoor segmentation, shown as a Gaussian point cloud above and a 3DGS rendering below" aria-describedby="motion-caption">
+      <source src="assets/room0-cutaway-loop.mp4" type="video/mp4">
+      <a href="assets/room0-cutaway-loop.mp4">Watch the room animation</a>
+    </video>
+    <figcaption id="motion-caption">Original PyTorch model. The cutaway on the left shows the room in its original colors. On the right, the indoor camera moves while both rows cycle through coarse, middle and fine segmentation.</figcaption>
+  </figure>
 </section>
 <section class="hero-cloud" id="point-clouds" aria-labelledby="cloud-title"><div><span id="gaussians" aria-hidden="true"></span>
 <div class="room-head"><div><p class="room-source" id="cloud-source">Replica · Room-0</p><h2 id="cloud-title">Living room point cloud</h2></div><a class="inside-link" href="#room-tour">Tour the reconstructed room ↓</a></div>
