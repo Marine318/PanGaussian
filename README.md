@@ -16,8 +16,8 @@
 
 <p align="center">
   <a href="https://marine318.github.io/PanGaussian/#room-comparison"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/room0-cutaway-loop.jpg">
-    <img src="docs/assets/room0-cutaway-loop.webp" width="100%" alt="Replica Room-0 in motion. The top row shows the Gaussian point cloud and the bottom row shows the matching 3DGS rendering. Each row pairs the rotating original-color cutaway on the left with indoor segmentation cycling through three levels on the right.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/room0-cutaway-white.jpg">
+    <img src="docs/assets/room0-cutaway-white.webp" width="100%" alt="Replica Room-0 in motion. The top row shows the Gaussian point cloud and the bottom row shows the matching 3DGS rendering. Each row pairs the rotating original-color cutaway on the left with indoor segmentation cycling through three levels on the right.">
   </picture></a>
 </p>
 
@@ -124,7 +124,7 @@ python semantic_gui.py --scene scenes/my_scene --ply edits/scene.ply --inpaint-p
 
 ## Transfer a prompt
 
-![Three PyTorch predictions from camera 277, showing the toy vehicle, the rabbit in its bucket and its ears.](docs/assets/dozer-selections.jpg)
+![Three PyTorch predictions from camera 277, showing the toy vehicle, the rabbit in its bucket and its ears.](docs/assets/dozer-selections-white.jpg)
 
 Supply two grayscale images at the reference camera’s resolution. Mark the foreground in white in one image and the background in white in the other. The command writes a binary mask for each requested camera. Use registered image names without their extensions.
 
