@@ -14,14 +14,39 @@
   <a href="https://github.com/IGLICT/PanGaussian_Jittor">Jittor</a>
 </p>
 
-<p align="center">
-  <a href="https://marine318.github.io/PanGaussian/#room-comparison"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/room0-splat-comparison.jpg">
-    <img src="docs/assets/room0-splat-comparison.webp" width="100%" alt="Matching camera views of Replica Room-0. The fine-level Gaussian point cloud is on the left and the 3D Gaussian Splatting rendering is on the right.">
-  </picture></a>
-</p>
+<table align="center">
+    <thead><tr><th scope="col" width="50%">Gaussian point cloud</th><th scope="col" width="50%">3DGS rendering</th></tr></thead>
+    <tbody>
+      <tr><th scope="rowgroup" colspan="2">Original color</th></tr>
+      <tr>
+        <td><a href="docs/assets/room0-30-cloud-rgb.webp"><img src="docs/assets/room0-30-cloud-rgb.webp" width="100%" alt="Gaussian point cloud, original color, armchairs view"></a></td>
+        <td><a href="docs/assets/room0-30-render.webp"><img src="docs/assets/room0-30-render.webp" width="100%" alt="3DGS rendering, original color, armchairs view"></a></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" colspan="2">L0 · Coarse segmentation</th></tr>
+      <tr>
+        <td><a href="docs/assets/room0-30-cloud-l0.webp"><img src="docs/assets/room0-30-cloud-l0.webp" width="100%" alt="Gaussian point cloud, l0 · coarse segmentation, armchairs view"></a></td>
+        <td><a href="docs/assets/room0-30-splat-l0.webp"><img src="docs/assets/room0-30-splat-l0.webp" width="100%" alt="3DGS rendering, l0 · coarse segmentation, armchairs view"></a></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" colspan="2">L1 · Middle segmentation</th></tr>
+      <tr>
+        <td><a href="docs/assets/room0-30-cloud-l1.webp"><img src="docs/assets/room0-30-cloud-l1.webp" width="100%" alt="Gaussian point cloud, l1 · middle segmentation, armchairs view"></a></td>
+        <td><a href="docs/assets/room0-30-splat-l1.webp"><img src="docs/assets/room0-30-splat-l1.webp" width="100%" alt="3DGS rendering, l1 · middle segmentation, armchairs view"></a></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" colspan="2">L2 · Fine segmentation</th></tr>
+      <tr>
+        <td><a href="docs/assets/room0-30-cloud.webp"><img src="docs/assets/room0-30-cloud.webp" width="100%" alt="Gaussian point cloud, l2 · fine segmentation, armchairs view"></a></td>
+        <td><a href="docs/assets/room0-30-splat-l2.webp"><img src="docs/assets/room0-30-splat-l2.webp" width="100%" alt="3DGS rendering, l2 · fine segmentation, armchairs view"></a></td>
+      </tr>
+    </tbody>
+</table>
 
-<p align="center"><em><strong>Replica Room-0.</strong> The original PyTorch model renders this camera path through the living room. The Gaussian point cloud is colored by predicted part. The RGB view uses the same camera at every frame.</em><br>
+<p align="center"><em><strong>Replica Room-0.</strong> The original PyTorch model, seen from one camera. Each segmentation row uses the same label colors across both columns.</em><br>
 <a href="https://marine318.github.io/PanGaussian/#room-comparison">Compare three viewpoints</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#explore">Inspect the masks</a></p>
 
 We associate 2D masks across registered camera views, then learn a hierarchy of objects and parts on a frozen Gaussian point cloud. Selecting an entity in one view selects the same 3D points throughout the scene.
