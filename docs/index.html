@@ -10,11 +10,11 @@
 <meta property="og:title" content="PanGaussian · AAAI 2027">
 <meta property="og:description" content="Explore cross-view segmentation, hierarchical Gaussian point clouds and interactive 3D scene editing.">
 <meta property="og:url" content="https://marine318.github.io/PanGaussian/">
-<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/replica-room-point-cloud.jpg">
+<meta property="og:image" content="https://marine318.github.io/PanGaussian/assets/room0-splat-comparison.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/instrument-serif-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=room-cloud-2">
+<link rel="stylesheet" href="style.css?v=room-pair-1">
 <script src="cases.js" defer></script>
 <script src="page.js?v=room-cloud" defer></script>
 <script src="point-cloud.js?v=room-cloud" defer></script>
@@ -38,19 +38,49 @@
 <div class="paper-heading"><p class="venue"><span class="thread"></span>AAAI 2027</p>
 <h1>Beyond Rendering<span class="sr">:</span><span class="full-title">Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</span></h1></div>
 <div class="paper-details">
+<img class="partner-marks" src="assets/research-partners.png" width="1350" height="140" alt="Institute of Computing Technology, Chinese Academy of Sciences · Alibaba DAMO Academy · Alibaba Group">
 <div class="byline" aria-label="Authors and affiliation numbers"><span>Tao Ma<sup>1,2</sup></span><span>Chaohui Yu<sup>3,4</sup></span><span>Shu-Yu Chen<sup>2</sup></span><span>Fan Wang<sup>3</sup></span><span>Yu-Kun Lai<sup>5</sup></span><span>Lin Gao<sup>1,2</sup></span></div>
-<details class="affiliations"><summary>Author affiliations</summary><ol><li>University of Chinese Academy of Sciences</li><li>Institute of Computing Technology, Chinese Academy of Sciences</li><li>DAMO Academy, Alibaba Group</li><li>Hupan Lab</li><li>School of Computer Science &amp; Informatics, Cardiff University</li></ol></details>
+<details class="affiliations"><summary>Author affiliations</summary><ol><li>University of Chinese Academy of Sciences</li><li><a href="https://www.ict.ac.cn/">Institute of Computing Technology, Chinese Academy of Sciences</a></li><li><a href="https://damo.alibaba.com/">DAMO Academy, Alibaba Group</a></li><li>Hupan Lab</li><li>School of Computer Science &amp; Informatics, Cardiff University</li></ol></details>
 <div class="actions"><a class="button primary" href="assets/paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-paper"/></svg>Read paper</a>
 <a class="button ghost" href="https://github.com/Marine318/PanGaussian" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>PyTorch code</a>
 <a class="button ghost" href="https://github.com/IGLICT/PanGaussian_Jittor" target="_blank" rel="noopener" title="Opens the Jittor implementation on GitHub. Repository access is required."><svg aria-hidden="true"><use href="#i-code"/></svg>Jittor code<span class="sr"> (repository access required)</span></a></div>
 </div>
 </div>
+<section class="room-comparison" id="room-comparison" aria-labelledby="comparison-title">
+  <div class="room-head">
+    <div><p class="room-source">Replica · Room-0</p><h2 id="comparison-title">Living room reconstruction</h2></div>
+    <fieldset class="scene-cameras"><legend class="sr">Living room viewpoint</legend>
+      <label><input type="radio" name="room-camera" id="seat-30" checked><span>Armchairs</span></label>
+      <label><input type="radio" name="room-camera" id="seat-130"><span>Windows</span></label>
+      <label><input type="radio" name="room-camera" id="seat-852"><span>Doorway</span></label>
+    </fieldset>
+  </div>
+  <div class="scene-pair" data-camera="30">
+    <figure><figcaption><strong>Gaussian point cloud</strong><span>Fine · L2</span></figcaption>
+      <a href="assets/room0-30-cloud.webp" aria-label="Open full-size gaussian point cloud, armchairs view"><img src="assets/room0-30-cloud.webp" width="1200" height="750" alt="Part-colored Gaussian point cloud of the living room, armchairs view" fetchpriority="high"></a></figure>
+    <figure><figcaption><strong>3DGS rendering</strong><span>RGB</span></figcaption>
+      <a href="assets/room0-30-render.webp" aria-label="Open full-size 3dgs rendering, armchairs view"><img src="assets/room0-30-render.webp" width="1200" height="750" alt="3D Gaussian Splatting rendering of the living room, armchairs view" fetchpriority="high"></a></figure>
+  </div>
+  <div class="scene-pair" data-camera="130">
+    <figure><figcaption><strong>Gaussian point cloud</strong><span>Fine · L2</span></figcaption>
+      <a href="assets/room0-130-cloud.webp" aria-label="Open full-size gaussian point cloud, windows view"><img src="assets/room0-130-cloud.webp" width="1200" height="750" alt="Part-colored Gaussian point cloud of the living room, windows view" loading="lazy"></a></figure>
+    <figure><figcaption><strong>3DGS rendering</strong><span>RGB</span></figcaption>
+      <a href="assets/room0-130-render.webp" aria-label="Open full-size 3dgs rendering, windows view"><img src="assets/room0-130-render.webp" width="1200" height="750" alt="3D Gaussian Splatting rendering of the living room, windows view" loading="lazy"></a></figure>
+  </div>
+  <div class="scene-pair" data-camera="852">
+    <figure><figcaption><strong>Gaussian point cloud</strong><span>Fine · L2</span></figcaption>
+      <a href="assets/room0-852-cloud.webp" aria-label="Open full-size gaussian point cloud, doorway view"><img src="assets/room0-852-cloud.webp" width="1200" height="750" alt="Part-colored Gaussian point cloud of the living room, doorway view" loading="lazy"></a></figure>
+    <figure><figcaption><strong>3DGS rendering</strong><span>RGB</span></figcaption>
+      <a href="assets/room0-852-render.webp" aria-label="Open full-size 3dgs rendering, doorway view"><img src="assets/room0-852-render.webp" width="1200" height="750" alt="3D Gaussian Splatting rendering of the living room, doorway view" loading="lazy"></a></figure>
+  </div>
+  <p class="scene-caption"><span>The original PyTorch model, viewed from the same camera in both panels.</span><a href="#point-clouds">Explore the 3D point cloud ↓</a></p>
+</section>
 <section class="hero-cloud" id="point-clouds" aria-labelledby="cloud-title"><div><span id="gaussians" aria-hidden="true"></span>
 <div class="room-head"><div><p class="room-source" id="cloud-source">Replica · Room-0</p><h2 id="cloud-title">Living room point cloud</h2></div><a class="inside-link" href="#room-tour">Tour the reconstructed room ↓</a></div>
 <div class="cloud-lab">
 <div class="cloud-toolbar"><div role="group" class="cloud-subjects" id="cloud-subjects" aria-label="Point cloud subject"><button type="button" data-cloud="living-room" aria-pressed="true">Living room</button><button type="button" data-cloud="typewriter" aria-pressed="false">Typewriter</button><button type="button" data-cloud="vehicle" aria-pressed="false">Toy dozer</button><button type="button" data-cloud="windowsill" aria-pressed="false">Windowsill</button></div><span id="point-count">158,893 points</span></div>
 <div class="cloud-grid"><div class="cloud-stage" id="cloud-stage">
-<img id="cloud-poster" src="assets/point-clouds/living-room-3.webp" alt="Cutaway of the living room Gaussian point cloud at the fine level" width="1100" height="650" fetchpriority="high">
+<img id="cloud-poster" src="assets/point-clouds/living-room-3.webp" alt="Cutaway of the living room Gaussian point cloud at the fine level" width="1100" height="650">
 <canvas id="cloud-canvas" tabindex="0" role="img" aria-label="Rotatable living room Gaussian point cloud" aria-describedby="cloud-help" hidden></canvas>
 <div class="cloud-stage-bar"><span id="cloud-readout">Level 2 · Fine</span><div class="cloud-tools" id="cloud-tools-wrap" role="group" aria-label="Point cloud camera"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="cloud-reset">Reset view</button></div></div></div>
 <div class="cloud-panel"><div id="inside-cloud"><p class="inside-title">Inside the room</p><img id="inside-cloud-image" src="assets/point-clouds/living-room-inside-3.webp" alt="Fine-level point cloud viewed from inside the living room" width="760" height="470"></div><h3>Color by</h3><div id="cloud-levels" aria-label="Point cloud coloring" role="group"></div><p id="cloud-caption">The chair seats, cushions and tabletop carry their own colors at the fine level.</p></div></div></div>
