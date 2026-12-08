@@ -14,40 +14,15 @@
   <a href="https://github.com/IGLICT/PanGaussian_Jittor">Jittor</a>
 </p>
 
-<table align="center">
-    <thead><tr><th scope="col" width="50%">Gaussian point cloud</th><th scope="col" width="50%">3DGS rendering</th></tr></thead>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">Original color</th></tr>
-      <tr>
-        <td><a href="docs/assets/room0-30-cloud-rgb.webp"><img src="docs/assets/room0-30-cloud-rgb.webp" width="100%" alt="Gaussian point cloud, original color, armchairs view"></a></td>
-        <td><a href="docs/assets/room0-30-render.webp"><img src="docs/assets/room0-30-render.webp" width="100%" alt="3DGS rendering, original color, armchairs view"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L0 · Coarse segmentation</th></tr>
-      <tr>
-        <td><a href="docs/assets/room0-30-cloud-l0.webp"><img src="docs/assets/room0-30-cloud-l0.webp" width="100%" alt="Gaussian point cloud, l0 · coarse segmentation, armchairs view"></a></td>
-        <td><a href="docs/assets/room0-30-splat-l0.webp"><img src="docs/assets/room0-30-splat-l0.webp" width="100%" alt="3DGS rendering, l0 · coarse segmentation, armchairs view"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L1 · Middle segmentation</th></tr>
-      <tr>
-        <td><a href="docs/assets/room0-30-cloud-l1.webp"><img src="docs/assets/room0-30-cloud-l1.webp" width="100%" alt="Gaussian point cloud, l1 · middle segmentation, armchairs view"></a></td>
-        <td><a href="docs/assets/room0-30-splat-l1.webp"><img src="docs/assets/room0-30-splat-l1.webp" width="100%" alt="3DGS rendering, l1 · middle segmentation, armchairs view"></a></td>
-      </tr>
-    </tbody>
-    <tbody>
-      <tr><th scope="rowgroup" colspan="2">L2 · Fine segmentation</th></tr>
-      <tr>
-        <td><a href="docs/assets/room0-30-cloud.webp"><img src="docs/assets/room0-30-cloud.webp" width="100%" alt="Gaussian point cloud, l2 · fine segmentation, armchairs view"></a></td>
-        <td><a href="docs/assets/room0-30-splat-l2.webp"><img src="docs/assets/room0-30-splat-l2.webp" width="100%" alt="3DGS rendering, l2 · fine segmentation, armchairs view"></a></td>
-      </tr>
-    </tbody>
-</table>
+<p align="center">
+  <a href="https://marine318.github.io/PanGaussian/#room-comparison"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/room0-cutaway-loop.jpg">
+    <img src="docs/assets/room0-cutaway-loop.webp" width="100%" alt="Replica Room-0 in motion. The top row shows the Gaussian point cloud and the bottom row shows the matching 3DGS rendering. Each row pairs the rotating original-color cutaway on the left with indoor segmentation cycling through three levels on the right.">
+  </picture></a>
+</p>
 
-<p align="center"><em><strong>Replica Room-0.</strong> The original PyTorch model, seen from one camera. Each segmentation row uses the same label colors across both columns.</em><br>
-<a href="https://marine318.github.io/PanGaussian/#room-comparison">Compare three viewpoints</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#explore">Inspect the masks</a></p>
+<p align="center"><em><strong>Replica Room-0.</strong> The original PyTorch model as a Gaussian point cloud (top) and a 3DGS rendering (bottom). The room cutaway rotates in its original colors. Inside the room, both views move and switch segmentation levels together.</em><br>
+<a href="https://marine318.github.io/PanGaussian/#room-comparison">Watch the animation</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#room-tour">Explore more viewpoints</a></p>
 
 We associate 2D masks across registered camera views, then learn a hierarchy of objects and parts on a frozen Gaussian point cloud. Selecting an entity in one view selects the same 3D points throughout the scene.
 
