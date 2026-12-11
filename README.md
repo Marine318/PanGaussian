@@ -8,21 +8,21 @@
 <strong>AAAI 2027</strong> &nbsp; / &nbsp; Original PyTorch implementation</p>
 
 <p align="center">
-  <a href="https://marine318.github.io/PanGaussian/"><strong>Project page ↗</strong></a> &nbsp; / &nbsp;
-  <a href="https://marine318.github.io/PanGaussian/assets/paper.pdf">Paper PDF</a> &nbsp; / &nbsp;
-  <a href="https://github.com/Marine318/PanGaussian">PyTorch</a> &nbsp; / &nbsp;
+  <a href="https://alibaba-damo-academy.github.io/PanGaussian/"><strong>Project page ↗</strong></a> &nbsp; / &nbsp;
+  <a href="https://alibaba-damo-academy.github.io/PanGaussian/assets/paper.pdf">Paper PDF</a> &nbsp; / &nbsp;
+  <a href="https://github.com/alibaba-damo-academy/PanGaussian">PyTorch</a> &nbsp; / &nbsp;
   <a href="https://github.com/IGLICT/PanGaussian_Jittor">Jittor</a>
 </p>
 
 <p align="center">
-  <a href="https://marine318.github.io/PanGaussian/#room-comparison"><picture>
+  <a href="https://alibaba-damo-academy.github.io/PanGaussian/#room-comparison"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/room0-cutaway-white.jpg">
     <img src="docs/assets/room0-cutaway-white.webp" width="100%" alt="Replica Room-0 in motion. The top row shows the Gaussian point cloud and the bottom row shows the matching 3DGS rendering. Each row pairs the rotating original-color cutaway on the left with indoor segmentation cycling through three levels on the right.">
   </picture></a>
 </p>
 
 <p align="center"><em><strong>Replica Room-0.</strong> The original PyTorch model as a Gaussian point cloud (top) and a 3DGS rendering (bottom). The room cutaway rotates in its original colors. Inside the room, both views move and switch segmentation levels together.</em><br>
-<a href="https://marine318.github.io/PanGaussian/#room-comparison">Watch the animation</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://marine318.github.io/PanGaussian/#room-tour">Explore more viewpoints</a></p>
+<a href="https://alibaba-damo-academy.github.io/PanGaussian/#room-comparison">Watch the animation</a> &nbsp;·&nbsp; <a href="https://alibaba-damo-academy.github.io/PanGaussian/#point-clouds">Rotate the room in 3D</a> &nbsp;·&nbsp; <a href="https://alibaba-damo-academy.github.io/PanGaussian/#room-tour">Explore more viewpoints</a></p>
 
 We associate 2D masks across registered camera views, then learn a hierarchy of objects and parts on a frozen Gaussian point cloud. Selecting an entity in one view selects the same 3D points throughout the scene.
 
@@ -33,7 +33,7 @@ We associate 2D masks across registered camera views, then learn a hierarchy of 
 Use Linux, Python 3.10 or newer, and an NVIDIA GPU. Install CUDA-enabled PyTorch and a matching CUDA toolkit with `nvcc` before building the rasterizer. The desktop editor needs an OpenGL-capable X11 display.
 
 ```bash
-git clone https://github.com/Marine318/PanGaussian.git
+git clone https://github.com/alibaba-damo-academy/PanGaussian.git
 cd PanGaussian
 python -m pip install setuptools wheel ninja
 python -m pip install -r requirements.txt
