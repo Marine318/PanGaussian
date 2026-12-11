@@ -177,4 +177,4 @@ Tao Ma (1, 2), Chaohui Yu (3, 4), Shu-Yu Chen (2), Fan Wang (3), Yu-Kun Lai (5),
 
 PanGaussian is licensed for non-commercial research. Third-party components retain their upstream licenses. [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-The companion [Jittor repository](https://github.com/IGLICT/PanGaussian_Jittor) currently requires repository access.
+The [Jittor implementation](https://github.com/IGLICT/PanGaussian_Jittor) is also available on GitHub.
