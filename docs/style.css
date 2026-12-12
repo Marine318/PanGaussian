@@ -131,14 +131,14 @@
   .hero-cloud .cloud-panel:has(#inside-cloud:not([hidden])) #cloud-levels img{width:39px;height:32px;margin-left:3px;object-fit:contain}
 }
 
-.partner-marks{width:352px;max-width:100%;height:auto;margin:0 0 12px}
+.partner-marks{width:440px;max-width:100%;height:auto;margin:0 0 12px}
 .affiliations a{text-decoration:underline;text-underline-offset:3px}
 .room-comparison{border-top:1px solid #4c5e59;margin-bottom:clamp(27px,4vw,52px);scroll-margin:12px}
 .room-comparison .room-head,.room-comparison figure{width:min(100%,max(640px,calc(117.65svh - 165px)));margin-inline:auto}
 #room-motion{display:block;width:100%;height:auto;background:#141f22;border-radius:8px}
 #motion-caption{margin-top:10px;color:#b6c8bf;font-size:.86rem;line-height:1.5}
 @media(max-width:650px){
-  .partner-marks{width:285px;margin-bottom:10px}
+  .partner-marks{width:360px;margin-bottom:10px}
 }
 @media(max-width:650px){
   .paper-details .actions{gap:6px;display:flex;flex-wrap:wrap}
