@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/assets/icon.png" alt="" width="44" align="absmiddle"> PanGaussian</h1>
 
-<p align="center"><img src="docs/assets/research-partners.png" width="500" alt="Institute of Computing Technology, Chinese Academy of Sciences · Alibaba DAMO Academy · Alibaba Group"></p>
+<p align="center"><img src="docs/assets/research-partners.png?v=2" width="560" alt="University of Chinese Academy of Sciences · Alibaba DAMO Academy · Alibaba Group · Cardiff University"></p>
 
 <p align="center"><strong>Beyond Rendering: Panoptic Multi-Granularity Segmentation for Interactive 3D Scene Editing</strong></p>
 
